@@ -24,6 +24,9 @@ public class BasicCalculator implements Calculator {
 
     @Override
     public double divide(double a, double b) {
+        if (b == 0) {
+            throw new ArithmeticException("Ділення на нуль");
+        }
         return a / b;
     }
 }
