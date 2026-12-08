@@ -1,8 +1,11 @@
 package ua.khai.calc.app;
 
 import java.io.BufferedReader;
+import java.io.FileDescriptor;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import ua.khai.calc.core.ScientificCalculator;
 
@@ -15,9 +18,11 @@ public final class Main {
     }
 
     public static void main(String[] args) throws IOException {
+        // Вивід завжди в UTF-8: без цього кирилиця псується, коли stdout перенаправлено
+        System.setOut(new PrintStream(new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8));
         ExpressionEvaluator evaluator = new ExpressionEvaluator(new ScientificCalculator());
         if (args.length > 0) {
-            System.out.println(evaluator.evaluate(String.join(" ", args)));
+            System.out.println(ResultFormatter.format(evaluator.evaluate(String.join(" ", args))));
             return;
         }
         System.out.println("Калькулятор. Приклади: 2 + 3, 10 / 4, 2 ^ 8, sqrt 16, sin 30, fact 5. Вихід: q");
@@ -33,7 +38,7 @@ public final class Main {
                 continue;
             }
             try {
-                System.out.println("= " + evaluator.evaluate(line));
+                System.out.println("= " + ResultFormatter.format(evaluator.evaluate(line)));
             } catch (IllegalArgumentException | ArithmeticException e) {
                 System.out.println("Помилка: " + e.getMessage());
             }
