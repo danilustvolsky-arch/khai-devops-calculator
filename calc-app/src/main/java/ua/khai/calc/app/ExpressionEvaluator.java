@@ -1,6 +1,7 @@
 package ua.khai.calc.app;
 
 import java.util.Locale;
+import java.util.Map;
 import ua.khai.calc.api.EngineeringCalculator;
 
 /**
@@ -17,7 +18,7 @@ public class ExpressionEvaluator {
     /**
      * Обчислює вираз.
      *
-     * @param line бінарний вираз "a op b" (op: + - * / ^) або функція "f x"
+     * @param line бінарний вираз "a op b" (op: + - * / ^ %, де "a % b" — b відсотків від a) або функція "f x"
      *             (f: sqrt, ln, sin, cos, fact)
      * @return результат
      * @throws IllegalArgumentException якщо вираз не розпізнано
@@ -33,6 +34,7 @@ public class ExpressionEvaluator {
                 case "*" -> calc.multiply(a, b);
                 case "/" -> calc.divide(a, b);
                 case "^" -> calc.power(a, b);
+                case "%" -> calc.divide(calc.multiply(a, b), 100);
                 default -> throw new IllegalArgumentException("Невідома операція: " + t[1]);
             };
         }
