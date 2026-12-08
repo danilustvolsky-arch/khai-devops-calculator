@@ -13,6 +13,7 @@
     <modules>
         <module>calc-api</module>
         <module>calc-core</module>
+        <module>calc-app</module>
     </modules>
 
     <properties>
