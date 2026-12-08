@@ -44,6 +44,9 @@ public class ScientificCalculator extends BasicCalculator implements Engineering
         if (n < 0) {
             throw new ArithmeticException("Факторіал від'ємного числа: " + n);
         }
+        if (n > 20) {
+            throw new ArithmeticException("Факторіал " + n + " не вміщується в long (максимум 20)");
+        }
         long result = 1;
         for (int i = 2; i <= n; i++) {
             result *= i;
