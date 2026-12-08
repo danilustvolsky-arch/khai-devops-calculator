@@ -36,3 +36,7 @@ mvn -B verify      # компіляція + unit-тести JUnit 5
 ## Безперервна інтеграція (Jenkins)
 
 `Jenkinsfile` описує конвеєр: **Lint (Checkstyle)** → **Build** → **Unit tests** (звіт JUnit) → **Package** (jar в артефактах збірки). Правила лінтера — `config/checkstyle/checkstyle.xml`; локально: `mvn validate` (Checkstyle виконується на фазі validate, порушення зупиняють збірку). Збірка запускається webhook-ом GitHub на кожен push.
+
+## Організація
+
+Сховище належить організації GitHub [khai-156n-ustvolskyi](https://github.com/khai-156n-ustvolskyi); доступ надано команді `calculator-team` (роль Maintain).
