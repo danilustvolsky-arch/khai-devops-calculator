@@ -1,7 +1,6 @@
 package ua.khai.calc.app;
 
 import java.util.Locale;
-import java.util.Map;
 import ua.khai.calc.api.EngineeringCalculator;
 
 /**
