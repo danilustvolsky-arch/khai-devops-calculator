@@ -12,6 +12,7 @@
 
     <modules>
         <module>calc-api</module>
+        <module>calc-core</module>
     </modules>
 
     <properties>
